@@ -35,5 +35,10 @@ updates:
     open-pull-requests-limit: 5
     reviewers:
       - 'cubehouse'
+    # Actions are pinned to commit SHAs; one grouped PR moves all the pins.
+    groups:
+      actions:
+        patterns:
+          - '*'
     commit-message:
       prefix: 'ci'
