@@ -1,6 +1,8 @@
 import type { components, operations } from './_generated/schema';
 import type { Transport } from './transport';
 
+type Defs = components['schemas'];
+
 export type Destinations = components['schemas']['DestinationsResponse'];
 export type Entity = components['schemas']['EntityData'];
 export type EntityChildren = components['schemas']['EntityChildrenResponse'];
@@ -12,9 +14,7 @@ export type EntitySchedule = components['schemas']['EntityScheduleResponse'];
  * (`HistoryParkRawEnvelope`, with `entities[]`); any other entity type answers
  * for itself (`HistoryEnvelope`, with `history[]`). Narrow on `'entities' in res`.
  */
-export type EntityHistory =
-  | components['schemas']['HistoryEnvelope']
-  | components['schemas']['HistoryParkRawEnvelope'];
+export type EntityHistory = Defs['HistoryEnvelope'] | Defs['HistoryParkRawEnvelope'];
 /**
  * Response of `/entity/{id}/history/coverage`. A PARK answers with
  * `HistoryParkCoverageDocument`, exactly as `/history` and `/history/daily`
@@ -27,9 +27,7 @@ export type EntityHistoryCoverage =
   | components['schemas']['HistoryCoverageDocument']
   | components['schemas']['HistoryParkCoverageDocument'];
 /** Response of `/entity/{id}/history/daily`; a PARK answers with `entities[]`, see {@link EntityHistory}. */
-export type EntityHistoryDaily =
-  | components['schemas']['HistoryDailyEnvelope']
-  | components['schemas']['HistoryParkDailyEnvelope'];
+export type EntityHistoryDaily = Defs['HistoryDailyEnvelope'] | Defs['HistoryParkDailyEnvelope'];
 
 /**
  * Range of a history request: one park-local day (`date`), or `from`/`to`
