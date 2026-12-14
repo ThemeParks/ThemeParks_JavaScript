@@ -23,6 +23,11 @@ updates:
       types:
         patterns:
           - '@types/*'
+    ignore:
+      # openapi-typescript 7.x only accepts TypeScript 5, so a TypeScript 6 bump fails `npm ci`.
+      # Remove this once openapi-typescript supports TypeScript 6.
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: 'deps'
 
