@@ -434,6 +434,13 @@ export interface components {
             entityType?: components["schemas"]["EntityType"];
             /** @description Entity timezone */
             timezone?: string;
+            /** @description True when the park is closed between seasons: it was open within the past 12 months, last opened more than 14 days ago, and publishes no opening hours for the next 30 days. False when the park has published no reopening day and was open at this time last year, because then its hours may be missing rather than its season over. Only on a park, in the upcoming-hours response, never for a requested month. */
+            closedForSeason?: boolean;
+            /**
+             * Format: date
+             * @description The first day the park is due to open again, in the park's own timezone, when closedForSeason is true and the park has published one. Null otherwise.
+             */
+            reopensOn?: string | null;
             schedule?: components["schemas"]["ScheduleEntry"][];
             /** @description Only included for destinations, lists all parks within the destination */
             parks?: components["schemas"]["ParkSchedule"][];
@@ -968,6 +975,13 @@ export interface components {
             entityType?: components["schemas"]["EntityType"];
             /** @description Entity timezone */
             timezone?: string;
+            /** @description True when the park is closed between seasons: it was open within the past 12 months, last opened more than 14 days ago, and publishes no opening hours for the next 30 days. False when the park has published no reopening day and was open at this time last year, because then its hours may be missing rather than its season over. Only on a park, in the upcoming-hours response, never for a requested month. */
+            closedForSeason?: boolean;
+            /**
+             * Format: date
+             * @description The first day the park is due to open again, in the park's own timezone, when closedForSeason is true and the park has published one. Null otherwise.
+             */
+            reopensOn?: string | null;
             schedule?: components["schemas"]["ScheduleEntry"][];
         };
         /** @description 503: your plan could not be read just now. Try again after the Retry-After header's number of seconds. */
